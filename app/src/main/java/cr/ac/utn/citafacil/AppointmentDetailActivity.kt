@@ -9,6 +9,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import cr.ac.utn.citafacil.data.local.SqliteAppointmentRepository
 
 class AppointmentDetailActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -22,11 +23,17 @@ class AppointmentDetailActivity : AppCompatActivity() {
             insets
         }
 
+        val appointmentId = intent.getStringExtra("appointment_id") ?: ""
+
         val btnEdit = findViewById<Button>(R.id.btnEdit_Detail)
         val btnDelete = findViewById<Button>(R.id.btnDelete_Detail)
 
         btnEdit.setOnClickListener {
-            val intent = Intent(this, RegisterAppointmentActivity::class.java)
+            val intent = Intent(this, RegisterAppointmentActivity::class.java).apply {
+                if (appointmentId.isNotEmpty()) {
+                    putExtra("appointment_id", appointmentId)
+                }
+            }
             startActivity(intent)
         }
 
@@ -34,11 +41,15 @@ class AppointmentDetailActivity : AppCompatActivity() {
             AlertDialog.Builder(this)
                 .setTitle(R.string.dialog_delete_title)
                 .setMessage(R.string.dialog_delete_message)
-                .setPositiveButton(R.string.btn_delete_appointment) { _, _ ->
+                .setPositiveButton(R.string.btn_yes) { _, _ ->
+                    if (appointmentId.isNotEmpty()) {
+                        val repository = SqliteAppointmentRepository(this)
+                        repository.deleteAppointment(appointmentId)
+                    }
                     Toast.makeText(this, R.string.msg_appointment_deleted, Toast.LENGTH_SHORT).show()
                     finish()
                 }
-                .setNegativeButton(R.string.btn_cancel, null)
+                .setNegativeButton(R.string.btn_no, null)
                 .show()
         }
     }

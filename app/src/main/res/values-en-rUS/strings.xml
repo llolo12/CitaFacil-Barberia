@@ -7,11 +7,15 @@
     <string name="title_location">Location</string>
 
     <string name="greeting_morning">GOOD MORNING</string>
+    <string name="greeting_afternoon">GOOD AFTERNOON</string>
+    <string name="greeting_evening">GOOD EVENING</string>
+    <string name="label_no_next_appointment">No upcoming appointments</string>
     <string name="brand_subtitle">Visual system for barbershop appointment management.</string>
 
     <string name="label_today_appointments">Appointments for today</string>
     <string name="label_next_appointment">NEXT</string>
     <string name="label_quick_access">Quick Access</string>
+    <string name="label_agenda_subtitle">Scheduled appointments stored in local SQLite database:</string>
 
     <string name="btn_agenda">Agenda</string>
     <string name="btn_services">Services</string>
@@ -21,12 +25,15 @@
     <string name="btn_delete_appointment">Delete</string>
     <string name="btn_search">Search</string>
     <string name="btn_cancel">Cancel</string>
+    <string name="btn_update_appointment">Update</string>
+    <string name="btn_yes">Yes</string>
+    <string name="btn_no">No</string>
 
     <string name="hint_client_name">Client name</string>
     <string name="hint_phone">Phone number</string>
     <string name="hint_service">Select service</string>
-    <string name="hint_date">Select date</string>
-    <string name="hint_time">Select time</string>
+    <string name="hint_date">Select date (Tap to open calendar)</string>
+    <string name="hint_time">Select time (Tap to open clock)</string>
     <string name="hint_search_id">Enter appointment ID</string>
 
     <string name="label_reference_photo">Reference photo</string>
@@ -34,6 +41,9 @@
 
     <string name="dialog_delete_title">Delete this appointment?</string>
     <string name="dialog_delete_message">This action cannot be undone. The appointment will be permanently removed.</string>
+
+    <string name="dialog_update_title">Update this appointment?</string>
+    <string name="dialog_update_message">Are you sure you want to update the details of this appointment?</string>
 
     <string name="barbershop_name">CitaFácil Barbershop</string>
     <string name="barbershop_address">Av. Universidad 245, Col. Centro, Ciudad Universitaria</string>
@@ -44,4 +54,13 @@
     <string name="msg_appointment_deleted">Appointment deleted successfully</string>
     <string name="msg_appointment_not_found">Appointment not found</string>
     <string name="msg_fill_fields">Please fill in all required fields</string>
+    <string name="msg_enter_id_search">Please enter an ID to search</string>
+    <string name="msg_enter_id_delete">Please enter an ID to delete</string>
+    <string name="msg_appointment_found">Appointment found</string>
+    <string name="msg_editing_mode">Edit mode enabled</string>
+    <string name="msg_no_appointments">No appointments registered yet.\nTap the + button below to add one.</string>
+    <string name="msg_past_date_error">Cannot schedule appointment for a past date</string>
+    <string name="msg_past_time_error">Cannot schedule an appointment for a time that has already passed</string>
+    <string name="msg_opening_hours_error">Barbershop is open from 8:00 AM to 8:00 PM only</string>
+    <string name="msg_time_slot_occupied">This time slot is already booked. Please choose another time.</string>
 </resources>
